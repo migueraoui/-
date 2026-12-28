@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catpeng</title>
+<meta name="description" content="A letter for my lady. Turn your sound on.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#0b1036">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catpeng">
+<meta property="og:description" content="A letter for my lady. Turn your sound on.">
+<meta property="og:url" content="https://migueraoui.github.io/-/">
+<meta property="og:image" content="https://migueraoui.github.io/-/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/bat-open.webp" as="image">
+<style>
+@font-face{font-family:Nunito;src:url(assets/nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+@font-face{font-family:Allura;src:url(assets/allura.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Lora;src:url(assets/lora-digits.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--night:#0b1036;--deep:#1a2566;--ice:#c9d8ff;--snow:#f1f4ff;--lamp:#f8c75c;--talk:#4c46c9;--ink:#2c2350;
+  --u:min(1svh,1.95svw);--pad:max(18px,env(safe-area-inset-left))}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--night);color:var(--snow);font:600 17px/1.5 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+[hidden]{display:none!important}
+button,a{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:4px;border-radius:14px}
+.stage{position:relative;height:100svh;overflow:hidden;isolation:isolate}
+.view{position:absolute;inset:0;transition:opacity .7s}
+.view.off{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .7s,visibility 0s .7s}
+
+/* the letter */
+.door{background:var(--night) url(assets/valley-tall.webp) 50% 30%/cover no-repeat}
+.door::after{content:"";position:absolute;inset:44% 0 0;background:linear-gradient(to top,rgb(11 16 54/.80),rgb(11 16 54/.66) 48%,transparent);z-index:-1}
+.door{z-index:0}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.post{position:absolute;left:50%;top:0;width:calc(34*var(--u));height:calc(52*var(--u));margin-left:calc(-17*var(--u));transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.bat{position:absolute;top:calc(-3*var(--u));left:50%;height:calc(43*var(--u));width:auto;transform:translateX(-50%);filter:drop-shadow(0 calc(1.2*var(--u)) calc(2*var(--u)) rgb(5 8 32/.55))}
+.bat.glad{opacity:0}
+.sent .bat.glad{opacity:1}.sent .bat.wide{opacity:0}
+.letter{position:absolute;left:0;top:calc(30*var(--u));width:100%;height:calc(21.5*var(--u));border-radius:calc(1*var(--u));background:linear-gradient(170deg,#fdf9ef,#e9e2d4);box-shadow:0 calc(1.4*var(--u)) calc(3.4*var(--u)) rgb(4 7 30/.6);display:grid;place-items:center;transition:transform .95s cubic-bezier(.6,-.12,.25,1.12)}
+.letter:hover{transform:translateY(calc(.6*var(--u)))}
+.letter b{font:600 calc(12*var(--u))/1 Lora,Georgia,serif;color:#40306f;letter-spacing:.01em}
+.sent .letter{transform:rotate(180deg)}
+.words{position:absolute;left:0;right:0;top:calc(57*var(--u));bottom:max(22px,env(safe-area-inset-bottom));padding:0 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(1.6*var(--u));text-align:center}
+h1{font:400 clamp(44px,calc(8*var(--u)),78px)/1 Allura,cursive;text-shadow:0 2px 22px rgb(8 12 44/.9);text-wrap:balance}
+.words p{max-width:21em;text-wrap:balance;color:var(--ice);text-shadow:0 1px 12px rgb(8 12 44/.9)}
+.go{margin-top:calc(1.4*var(--u));min-height:54px;padding:0 30px;border-radius:27px 27px 6px 27px;background:var(--talk);font-weight:800;font-size:18px;box-shadow:0 10px 30px rgb(6 9 40/.55);transition:background .2s,transform .2s}
+.go:hover{background:#5a54dc}.go:active{transform:scale(.97)}
+.sent .words{opacity:0;transition:opacity .4s}
+
+/* the film */
+.film{background:#04061a}
+.film::before{content:"";position:absolute;inset:-40px;background:url(assets/valley-wide.webp) 50% 50%/cover;filter:blur(26px) brightness(.42);z-index:0}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1;background:transparent}
+.shade{position:absolute;left:0;right:0;bottom:0;height:210px;background:linear-gradient(to top,rgb(4 6 26/.86),transparent);z-index:2;pointer-events:none}
+.panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,620px);z-index:3;padding:0 var(--pad) max(14px,env(safe-area-inset-bottom))}
+.top{position:absolute;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:3}
+.shade,.panel,.top{transition:opacity .35s}
+.film.calm .shade,.film.calm .panel,.film.calm .top{opacity:0;pointer-events:none}
+.film.calm{cursor:none}
+.road{position:relative;height:44px}
+.steps{position:absolute;inset:0;--p:0%;-webkit-mask:var(--star) 0 50%/calc(100%/30) 15px repeat-x;mask:var(--star) 0 50%/calc(100%/30) 15px repeat-x;background:linear-gradient(90deg,var(--lamp) var(--p),rgb(201 216 255/.34) var(--p))}
+.road{cursor:pointer;touch-action:none}
+.road input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.road:has(:focus-visible){outline:3px solid var(--lamp);outline-offset:-4px;border-radius:14px}
+.keys{display:flex;align-items:center;gap:6px}
+.key{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+.key:hover{background:rgb(201 216 255/.16)}
+.key svg{width:27px;height:27px;fill:currentColor}
+.key.main{background:var(--talk)}.key.main:hover{background:#5a54dc}
+.time{margin-left:8px;font-variant-numeric:tabular-nums;color:var(--ice);font-size:15px}
+.gap{flex:1}
+.save{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px 0 14px;border-radius:23px;background:rgb(8 12 44/.62);text-decoration:none;font-size:15px;font-weight:700;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.save:hover{background:var(--talk)}
+.save svg{width:21px;height:21px;fill:currentColor}
+.typing{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;display:flex;gap:7px;padding:17px 20px;border-radius:24px 24px 24px 6px;background:#ece6f8}
+.typing i{width:9px;height:9px;border-radius:50%;background:var(--ink);animation:dot 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.16s}.typing i:nth-child(3){animation-delay:.32s}
+@keyframes dot{0%,60%,100%{opacity:.28}30%{opacity:1}}
+.stuck{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:min(88%,340px);padding:22px;border-radius:24px 24px 24px 6px;background:#ece6f8;color:var(--ink);text-align:center}
+.stuck button{margin-top:14px;min-height:48px;padding:0 24px;border-radius:24px;background:var(--talk);color:#fff;font-weight:800}
+
+/* afterwards */
+.after{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;background:radial-gradient(120% 70% at 50% 42%,#f1ebdf 0,#d2d0e4 48%,#8783ba 100%);color:var(--ink);text-align:center}
+.after>svg{height:min(46svh,380px);width:auto;fill:#6f648f;opacity:.86}
+.again{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.again>*{min-height:54px;display:inline-flex;align-items:center;gap:9px;padding:0 24px;border-radius:27px;font-weight:800;text-decoration:none}
+.again button{background:var(--talk);color:#fff}
+.again a{background:rgb(255 255 255/.55);color:var(--ink)}
+.again a:hover{background:#fff}.again button:hover{background:#5a54dc}
+.again svg{width:21px;height:21px;fill:currentColor}
+.after :focus-visible{outline-color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (min-aspect-ratio:1/1){
+  .door{background-image:url(assets/valley-wide.webp);background-position:50% 60%}
+  .after{flex-direction:row;gap:7vw}
+}
+@media (min-aspect-ratio:1/1) and (max-height:560px){
+  :root{--u:min(1.5svh,.9svw)}
+  .post{left:28%}.words{left:48%;top:0;bottom:0;justify-content:center}
+  .door::after{inset:0 0 0 40%;background:linear-gradient(to left,rgb(11 16 54/.86) 40%,transparent)}
+}
+@media (prefers-reduced-motion:reduce){.post,.typing i{animation:none}.letter,.view{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage">
+
+  <section class="view door" id="door" aria-label="A letter">
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="post">
+      <img class="bat wide" src="assets/bat-open.webp" alt="" width="372" height="591">
+      <img class="bat glad" src="assets/bat-happy.webp" alt="" width="372" height="591">
+      <button class="letter" id="letter" tabindex="-1" aria-hidden="true"><b>66</b></button>
+    </div>
+    <div class="words">
+      <h1>A letter for my lady</h1>
+      <p>A small story, almost seven minutes long. Turn your sound on.</p>
+      <button class="go" id="open">Open the letter</button>
+    </div>
+  </section>
+
+  <section class="view film off" id="film" aria-label="The film">
+    <video id="v" preload="metadata" playsinline webkit-playsinline src="assets/catpeng.mp4"></video>
+    <div class="typing" id="wait" hidden role="status"><span class="sr">Loading the film</span><i></i><i></i><i></i></div>
+    <div class="stuck" id="stuck" hidden role="alert"><p>The film stopped loading. Check your connection, then try again.</p><button id="retry">Try again</button></div>
+    <div class="top"><a class="save" href="assets/catpeng.mp4" download="Catpeng.mp4"><svg viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM5 18h14v2.4H5z"/></svg>Download</a></div>
+    <div class="shade"></div>
+    <div class="panel" id="panel">
+      <div class="road" id="road"><div class="steps" id="steps"></div><input id="seek" type="range" min="0" max="412" step="0.1" value="0" aria-label="Position in the film"></div>
+      <div class="keys">
+        <button class="key main" id="play" aria-label="Pause"><svg viewBox="0 0 24 24"><path d=""/></svg></button>
+        <button class="key" id="mute" aria-label="Turn sound off"><svg viewBox="0 0 24 24"><path d=""/></svg></button>
+        <span class="time" id="time">0:00 / 6:52</span><span class="gap"></span>
+        <button class="key" id="full" aria-label="Full screen"><svg viewBox="0 0 24 24"><path d=""/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view after off" id="after" aria-label="The end">
+    <svg viewBox="-1 -1 79 102" role="img" aria-label="Catpeng: a penguin with cat ears, a crown and a tail"><path fill-rule="evenodd" d="M31.1 0.0L30.2 0.8L30.0 1.7L30.2 2.3L31.3 3.3L27.3 11.8L26.9 11.6L23.3 6.5L24.2 4.9L23.9 3.9L23.2 3.3L22.4 3.2L21.8 3.4L21.1 4.3L21.3 5.6L21.8 6.1L22.7 6.4L22.9 6.9L24.5 16.9L24.4 17.6L22.1 14.2L16.7 10.1L15.4 10.4L14.6 12.1L13.5 22.8L13.6 27.4L12.5 29.0L10.7 33.2L5.5 36.3L4.7 37.4L5.0 37.9L6.5 38.9L9.3 39.6L10.0 39.9L10.8 44.8L11.9 47.6L14.2 51.7L14.2 52.7L12.5 56.3L11.5 58.9L9.4 61.8L6.1 65.5L2.4 71.0L1.5 72.8L0.1 77.1L0.0 79.0L0.3 80.4L0.9 81.4L1.7 82.2L3.0 82.6L5.7 82.2L7.9 81.2L10.0 79.9L10.3 80.1L11.6 84.0L11.5 86.6L15.9 92.2L17.0 93.3L16.7 93.7L15.4 93.9L14.2 94.4L12.9 95.7L12.9 96.7L13.5 97.8L15.7 99.1L19.3 100.0L22.7 100.0L24.9 99.5L26.0 98.8L26.8 97.9L27.4 97.9L30.1 99.8L32.5 100.0L34.5 99.3L36.4 98.1L37.7 99.2L38.9 99.7L40.6 100.0L44.6 99.9L47.4 99.1L49.2 98.1L50.3 96.7L50.2 95.6L50.5 95.4L54.5 95.5L56.3 95.3L58.9 94.7L61.3 93.8L63.8 92.6L66.3 90.9L69.9 87.3L72.4 83.3L73.8 79.0L74.1 76.8L74.1 73.9L73.2 68.5L73.3 64.3L74.1 61.3L75.0 59.6L76.3 57.9L76.7 57.2L76.8 56.1L76.6 55.4L75.6 54.4L75.0 54.1L73.5 54.2L72.3 55.0L71.0 56.8L69.5 59.5L68.8 61.8L68.2 65.6L68.2 69.1L69.0 74.7L68.8 77.5L67.7 80.9L66.5 82.9L63.8 85.9L60.9 87.8L57.5 89.2L53.2 89.7L53.0 89.5L56.4 85.1L57.2 83.3L56.8 81.7L56.0 80.9L53.7 80.1L53.0 79.1L53.0 77.8L53.5 75.0L53.5 69.9L54.0 69.8L56.7 72.0L60.1 74.0L62.8 75.0L64.7 75.0L65.9 74.6L66.5 73.5L66.6 71.8L66.2 70.4L65.0 68.1L61.9 63.9L58.3 60.3L54.9 57.3L52.8 54.4L50.0 52.0L51.5 50.0L53.2 45.6L57.8 46.9L64.2 49.1L64.7 49.0L64.5 48.5L56.1 45.5L53.5 44.8L53.2 44.5L53.2 40.8L53.4 40.5L60.3 41.3L64.5 42.1L64.7 41.6L58.6 40.2L53.4 39.6L53.2 39.4L52.9 35.6L53.1 35.4L55.9 35.1L64.5 34.9L64.7 34.4L63.8 34.2L52.7 34.3L51.9 31.5L49.4 26.9L49.6 23.0L49.1 16.5L48.5 12.2L47.9 10.6L47.3 10.3L46.2 10.2L41.2 14.1L38.8 17.6L38.7 16.7L40.2 6.8L40.5 6.3L41.2 6.2L41.9 5.6L42.1 4.4L41.8 3.8L40.9 3.2L39.9 3.3L39.4 3.7L39.0 4.4L39.0 5.0L39.8 6.4L36.2 11.7L35.9 11.8L31.8 3.3L32.9 2.4L33.1 1.1L32.4 0.2Z"/></svg>
+    <div class="again">
+      <button id="replay"><svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.7 9h2.2A5 5 0 1 0 12 7v3.4L6.8 6.2 12 2z"/></svg>Watch again</button>
+      <a href="assets/catpeng.mp4" download="Catpeng.mp4"><svg viewBox="0 0 24 24"><path d="M11 3h2v9.2l3.3-3.3 1.4 1.4L12 16l-5.7-5.7 1.4-1.4 3.3 3.3zM5 18h14v2.4H5z"/></svg>Download</a>
+    </div>
+  </section>
+
+  <noscript><style>.door,.after,.panel,.shade{display:none!important}.film{opacity:1!important;visibility:visible!important}</style></noscript>
+</main>
+<script>
+const $=id=>document.getElementById(id),v=$('v'),stage=$('stage'),door=$('door'),film=$('film'),after=$('after'),seek=$('seek'),steps=$('steps');
+const calmMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ICON={play:'M7 4.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.3 0-1.7l-11-7.3C7.9 3.300 7 3.800 7 4.600z',pause:'M6.500 4.500h3.800v15H6.500zM13.700 4.500h3.800v15h-3.800z',
+ loud:'M4 9v6h4l5 4.500v-15L8 9zM15.500 8.300a5 5 0 0 1 0 7.400l1.300 1.400a7 7 0 0 0 0-10.200zM18 5.700a8.600 8.600 0 0 1 0 12.600l1.300 1.400a10.500 10.500 0 0 0 0-15.400z',quiet:'M4 9v6h4l5 4.500v-15L8 9zM15.200 9.600l1.400-1.400 2.100 2.100 2.100-2.100 1.400 1.400-2.100 2.100 2.100 2.100-1.400 1.400-2.100-2.100-2.100 2.100-1.400-1.400 2.100-2.100z',
+ big:'M4 4h6v2.300H6.300V10H4zM14 4h6v6h-2.300V6.300H14zM4 14h2.300v3.700H10V20H4zM17.700 14H20v6h-6v-2.300h3.700z',small:'M7.700 4H10v6H4V7.700h3.700zM14 4h2.300v3.700H20V10h-6zM4 14h6v6H7.700v-3.700H4zM14 14h6v2.300h-3.700V20H14z'};
+const icon=(b,k,l)=>{b.querySelector('path').setAttribute('d',ICON[k]);b.setAttribute('aria-label',l)};
+const clock=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const total=()=>isFinite(v.duration)&&v.duration?v.duration:412;
+steps.style.setProperty('--star',`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.200l2.900 6.100 6.600.900-4.800 4.600 1.200 6.700L12 17.300l-5.900 3.200 1.200-6.700L2.500 9.200l6.600-.900z' stroke='%23000' stroke-width='2.200' stroke-linejoin='round'/%3E%3C/svg%3E")`);
+
+/* film */
+let dragging=false,hideAt=0,timer;
+function draw(){const p=(dragging?+seek.value:v.currentTime)/total()*100;steps.style.setProperty('--p',p+'%');if(!dragging)seek.value=v.currentTime;
+  const t=clock(dragging?seek.value:v.currentTime);$('time').textContent=t+' / '+clock(total());seek.setAttribute('aria-valuetext',t+' of '+clock(total()))}
+function wake(){film.classList.remove('calm');clearTimeout(timer);if(!v.paused&&!dragging)timer=setTimeout(()=>{if(!v.paused&&!film.querySelector('.panel :focus-visible'))film.classList.add('calm')},3400)}
+const go=()=>v.play().catch(e=>{if(e.name!=='AbortError'){$('wait').hidden=true;wake()}});
+const flip=()=>v.paused?go():v.pause();
+v.addEventListener('loadedmetadata',()=>{seek.max=total();draw()});
+v.addEventListener('timeupdate',draw);
+v.addEventListener('play',()=>{icon($('play'),'pause','Pause');wake()});
+v.addEventListener('pause',()=>{icon($('play'),'play','Play');wake()});
+v.addEventListener('volumechange',()=>v.muted||!v.volume?icon($('mute'),'quiet','Turn sound on'):icon($('mute'),'loud','Turn sound off'));
+let lag;v.addEventListener('waiting',()=>{clearTimeout(lag);lag=setTimeout(()=>$('wait').hidden=false,350)});
+['playing','canplay','seeked'].forEach(k=>v.addEventListener(k,()=>{clearTimeout(lag);$('wait').hidden=true;$('stuck').hidden=true}));
+v.addEventListener('error',()=>{$('wait').hidden=true;$('stuck').hidden=film.classList.contains('off')});
+$('retry').onclick=()=>{const t=v.currentTime;$('stuck').hidden=true;v.load();v.currentTime=t;go()};
+v.addEventListener('ended',()=>{leaveFull();show(after)});
+$('play').onclick=flip;
+$('mute').onclick=()=>{v.muted=!v.muted;wake()};
+const road=$('road'),at=e=>{const b=road.getBoundingClientRect();seek.value=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width))*(total()-.2);draw();wake()};
+road.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();dragging=true;road.setPointerCapture(e.pointerId);at(e)});
+road.addEventListener('pointermove',e=>{if(dragging)at(e)});
+const drop=()=>{if(!dragging)return;v.currentTime=+seek.value;dragging=false;draw();wake()};
+road.addEventListener('pointerup',drop);road.addEventListener('pointercancel',drop);
+seek.addEventListener('input',()=>{v.currentTime=+seek.value;draw();wake()});
+let touch=false;v.addEventListener('pointerdown',e=>touch=e.pointerType!=='mouse');
+v.addEventListener('click',()=>{if(touch&&film.classList.contains('calm'))wake();else flip()});
+film.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')wake()});film.addEventListener('focusin',wake);
+
+/* full screen: the page where it is allowed, the phone's own player on iPhone */
+const fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function enterFull(){const f=stage.requestFullscreen||stage.webkitRequestFullscreen;if(f){const r=f.call(stage,{navigationUI:'hide'});r&&r.catch&&r.catch(()=>v.webkitEnterFullscreen&&v.webkitEnterFullscreen())}else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}
+function leaveFull(){if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen()}
+$('full').onclick=()=>{fsEl()?leaveFull():enterFull();wake()};
+v.addEventListener('dblclick',()=>$('full').click());
+['fullscreenchange','webkitfullscreenchange'].forEach(k=>document.addEventListener(k,()=>fsEl()?icon($('full'),'small','Leave full screen'):icon($('full'),'big','Full screen')));
+
+addEventListener('keydown',e=>{if(film.classList.contains('off')||e.ctrlKey||e.metaKey||e.altKey)return;const onKey=e.target.closest&&e.target.closest('button,a'),k=e.key.toLowerCase();
+  if((k===' '&&!onKey)||k==='k'){e.preventDefault();flip()}else if(k==='f')$('full').click();else if(k==='m')$('mute').click();
+  else if(e.target!==seek&&(k==='arrowright'||k==='arrowleft')){v.currentTime=Math.min(total()-.1,Math.max(0,v.currentTime+(k==='arrowright'?5:-5)));wake()}});
+
+function show(s){[door,film,after].forEach(x=>x.classList.toggle('off',x!==s))}
+
+/* opening the letter */
+let opened=false;
+function open_(){if(opened)return;opened=true;
+  v.play().then(()=>{if(door.classList.contains('off'))return;v.pause();v.currentTime=0}).catch(()=>{}); // unlocks sound while the letter turns
+  door.classList.add('sent');
+  setTimeout(()=>{show(film);go();setTimeout(()=>$('play').focus({preventScroll:true}),50);stopSnow()},calmMotion?60:1750)}
+$('open').onclick=$('letter').onclick=open_;
+$('replay').onclick=()=>{v.currentTime=0;show(film);go()};
+
+/* a little snow, only while the letter is waiting */
+const c=$('snow'),x=c.getContext('2d');let flakes=[],raf=0,last=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}
+function fall(t){const dt=Math.min((t-last)/1000,.05);last=t;x.clearRect(0,0,innerWidth,innerHeight);x.fillStyle='#e6edff';
+  for(const f of flakes){f.y+=f.s*dt;f.x+=Math.sin(t/1700+f.p)*7*dt;if(f.y>innerHeight+4){f.y=-4;f.x=Math.random()*innerWidth}x.globalAlpha=f.a;x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()}
+  raf=requestAnimationFrame(fall)}
+function stopSnow(){cancelAnimationFrame(raf);raf=0}
+size();addEventListener('resize',size);
+flakes=Array.from({length:Math.min(70,innerWidth/9|0)},()=>{const n=Math.random();return{x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.8+n*1.7,s:14+n*34,a:.35+n*.5,p:Math.random()*6}});
+if(!calmMotion)raf=requestAnimationFrame(t=>{last=t;fall(t)});else{last=performance.now();fall(last);stopSnow()}
+
+icon($('play'),'play','Play');icon($('mute'),'loud','Turn sound off');icon($('full'),'big','Full screen');draw();
+</script>
+</body>
+</html>
